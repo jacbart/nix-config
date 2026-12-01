@@ -1,6 +1,11 @@
 {
   perSystem =
-    { pkgs, self', inputs', ... }:
+    {
+      pkgs,
+      self',
+      inputs',
+      ...
+    }:
     {
       devShells.default = pkgs.mkShell {
         NIX_CONFIG = "experimental-features = nix-command flakes";

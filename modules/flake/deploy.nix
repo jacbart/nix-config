@@ -18,7 +18,8 @@ let
     if name == "mesquite" then
       vars.lanGateway
     else
-      vars.tailscaleIps.${name} or (throw "modules/flake/deploy.nix: no vars.tailscaleIps entry for host '${name}'");
+      vars.tailscaleIps.${name}
+        or (throw "modules/flake/deploy.nix: no vars.tailscaleIps entry for host '${name}'");
 
   # oak's sshd listens on a non-default port, and — being a DigitalOcean
   # droplet — root's key there was provisioned out-of-band by DO at
@@ -69,7 +70,9 @@ let
       user = "root";
       interactiveSudo = true;
       path =
-        inputs.deploy-rs.lib.${config.flake.darwinConfigurations.${name}.pkgs.stdenv.hostPlatform.system}.activate.darwin
+        inputs.deploy-rs.lib.${
+          config.flake.darwinConfigurations.${name}.pkgs.stdenv.hostPlatform.system
+        }.activate.darwin
           config.flake.darwinConfigurations.${name};
     };
   };
@@ -83,5 +86,6 @@ in
   # build (run against whichever single host you target) already catches
   # real problems without that bootstrapping requirement.
   flake.deploy.nodes =
-    lib.genAttrs vars.deployHosts.nixos mkNixosNode // lib.genAttrs vars.deployHosts.darwin mkDarwinNode;
+    lib.genAttrs vars.deployHosts.nixos mkNixosNode
+    // lib.genAttrs vars.deployHosts.darwin mkDarwinNode;
 }

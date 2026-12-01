@@ -9,6 +9,7 @@
 
   home.packages = with pkgs; [
     mdbook
+    midnight
     pgsync
     postgresql_16
     uv

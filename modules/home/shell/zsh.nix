@@ -39,6 +39,9 @@ in
         # uv # python package/dep/runtime manager
         perl # Required for zplug
         htmlq # parser for html
+        # Tracks unstable deliberately, but the system runs the stable channel's
+        # older systemd (260.x), so nh has to tolerate a systemd-run without
+        # `--output=cat`: nh 4.5.0 did not, 4.5.1+ falls back to `--pipe`.
         unstable.nh # nix helper cli
         rest # rest easy
         stu # TUI explorer application for Amazon S3

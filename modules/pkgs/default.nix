@@ -17,6 +17,7 @@ in
   prettier-apex = pkgs.callPackage ./prettier-apex { };
   tmux-agent-indicator = pkgs.callPackage ./tmux-agent-indicator { };
   codebase-memory-mcp = pkgs.callPackage ./codebase-memory-mcp { };
+  midnight = pkgs.callPackage ./midnight { };
 }
 // lib.optionalAttrs (pkgs.stdenv.hostPlatform.system != "aarch64-linux") {
   # fex's meta.platforms excludes aarch64-linux.
