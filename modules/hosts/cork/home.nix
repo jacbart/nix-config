@@ -9,6 +9,7 @@
       ../../home/users/meep/default.nix
       ../../home/desktop/default.nix
       ../../home/apps/aerc.nix
+      ../../home/apps/ai/codebase-memory.nix
       # ../../home/apps/lan-mouse.nix
       ../../home/apps/gaming.nix
       ../../home/users/meep/hosts/cork.nix

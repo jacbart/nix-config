@@ -5,8 +5,8 @@
 # command (the source `default` build omits the UI), and a binary fetch avoids
 # compiling the C11 source plus building the React frontend.
 #
-# See modules/home/apps/ai/codebase-memory.nix for the launchd agent that keeps
-# the coordination daemon warm at login.
+# See modules/home/apps/ai/codebase-memory.nix for the launchd agent (darwin) and
+# systemd user unit (Linux) that keep the coordination daemon warm at login.
 {
   lib,
   stdenvNoCC,
@@ -15,8 +15,15 @@
 let
   version = "0.12.1";
 
-  # Release asset name + sha256 per host platform. The standard tarballs embed
-  # CBM Lens; the `-ui-` variants are byte-identical legacy aliases.
+  # Release asset name + sha256 per host platform. All of these embed CBM Lens;
+  # the `-ui-` variants are byte-identical legacy aliases.
+  #
+  # Linux deliberately uses the `-portable` tarballs: those are statically linked
+  # (ET_EXEC, no PT_INTERP), so they run as-is on NixOS. The non-portable Linux
+  # tarballs are PIEs hard-coding PT_INTERP=/lib64/ld-linux-x86-64.so.2, which
+  # would need autoPatchelfHook — or, worse, silently lean on programs.nix-ld
+  # providing that path, making the binary's runtime depend on the host rather
+  # than on its own closure.
   asset =
     {
       "aarch64-darwin" = {
@@ -28,12 +35,12 @@ let
         sha256 = "ca6e64397a8ae80cec898a8205a6aa16750ac798acc05a0c3ed983837944a581";
       };
       "aarch64-linux" = {
-        name = "codebase-memory-mcp-linux-arm64.tar.gz";
-        sha256 = "8575f126092660b93b170bdc2e06f3ef2dd28d3cc49ad6d0895dc3e4767219cd";
+        name = "codebase-memory-mcp-linux-arm64-portable.tar.gz";
+        sha256 = "ed0f1f548cd79b121c401c2e9f7841c189a001af26d3768368088c24f6a53533";
       };
       "x86_64-linux" = {
-        name = "codebase-memory-mcp-linux-amd64.tar.gz";
-        sha256 = "8453015145f072c1b9b019cbdd02cea8cc6f18cc5e116036dd20992631c638c7";
+        name = "codebase-memory-mcp-linux-amd64-portable.tar.gz";
+        sha256 = "8c3d0341064301e78ecc84cf7348d4e2c6562a0f57448243ea560aaa34de36c1";
       };
     }
     .${stdenvNoCC.hostPlatform.system}
