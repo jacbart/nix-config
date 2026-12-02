@@ -25,12 +25,6 @@ in
     bindPort = "13121";
   };
 
-  matrixEdge = {
-    publicHost = "matrix.${domain}";
-    backendTarget = "${mapleFqdn}:8008";
-    accessLogBase = "matrix.${domain}";
-  };
-
   mxEdge = {
     publicHost = "mx.${domain}";
     backendTarget = "${mapleFqdn}:443";
@@ -62,7 +56,6 @@ in
     oak = {
       "127.0.0.2" = [
         "oak.${domain}"
-        "matrix.${domain}"
         "mx.${domain}"
         "tun.${domain}"
         "mail.${domain}"

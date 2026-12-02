@@ -6,6 +6,8 @@
 # machine.  Imported via profileWorkstationMedia on x86_64 hosts (cork, boojum)
 # so they can build aarch64-linux derivations — the outputs are real native
 # aarch64 store paths that substitute cleanly against the shared cache.
+# Of the two, only cork advertises aarch64-linux to the fleet (see
+# vars.builders); on boojum the emulation is for local builds only.
 #
 # Emulation is slower than native, but unlike cross-compilation (pkgsCross)
 # it produces derivations identical to native ones, keeping the cache unified.

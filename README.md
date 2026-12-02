@@ -53,7 +53,7 @@ Per-host `shellProfile` is set in each [`modules/hosts/*/home.nix`](modules/host
 | Category | Contents                                                                                                   |
 | :------- | :--------------------------------------------------------------------------------------------------------- |
 | apps     | firefox, ghostty, rofi, steam, vscode                                                                      |
-| services | ~45 services including caddy, docker, tailscale, nextcloud, postgresql, minio, dendrite, zitadel, fail2ban |
+| services | ~45 services including caddy, docker, tailscale, nextcloud, postgresql, minio, zitadel, fail2ban |
 | desktop  | cosmic, hyprland, kde, niri, phosh, xfce (each module includes its desktop packages)                       |
 | hardware | fw4b0, hardwarekey, nvidia-3060ti, rockpro64, systemd-boot, uconsole                                       |
 | security | sops, ACME (base/hostname/proxy), custom CA certs                                                          |

@@ -16,8 +16,6 @@ in
     # Port 80 is handled by Anubis, port 443 is handled directly by nginx for HTTPS
     defaultListenAddresses = [ "0.0.0.0" ];
     upstreams = {
-      "matrix-server".servers."${maple}:8008" = { };
-      "auth-server".servers."${maple}:8008" = { };
       "tunnel".servers."127.0.0.1:9000" = { };
       "nix-cache".servers."${maple}:443" = { };
     };
@@ -31,27 +29,6 @@ in
         #     return 200 "User-agent: *\nDisallow: /";
         #   '';
         # };
-        locations."/.well-known/matrix/server" = {
-          extraConfig = ''
-            default_type applicaiton/json;
-            add_header "Access-Control-Allow-Origin" *;
-            return 200 '{ "m.server": "matrix.${domain}:443" }';
-          '';
-        };
-        locations."/.well-known/matrix/client" = {
-          extraConfig = ''
-            default_type applicaiton/json;
-            add_header "Access-Control-Allow-Origin" *;
-            return 200 '{ "m.homeserver": { "base_url": "https://matrix.${domain}" } }';
-          '';
-        };
-      };
-      "matrix.${domain}" = {
-        addSSL = true;
-        useACMEHost = "matrix.${domain}";
-        locations."/_matrix" = {
-          proxyPass = "http://matrix-server";
-        };
       };
       "tun.${domain}" = {
         addSSL = true;

@@ -65,7 +65,7 @@
 
         # Deploying NixOS from this Mac requires delegating linux drvs to a
         # linux builder.  Use the full fleet from vars.builders (all linux
-        # builders) so darwin can offload to cork/boojum/etc. via Tailscale.
+        # builders) so darwin can offload to cork/maple/ash via Tailscale.
         distributedBuilds = true;
         buildMachines = map (m: {
           inherit (m)

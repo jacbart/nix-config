@@ -60,10 +60,26 @@
           networking.useDHCP = lib.mkDefault true;
 
           hardware.cpu.intel.updateMicrocode = lib.mkForce true;
+
+          # Carried over from the removed ./remote-builder.nix import. These were
+          # bundled into the shared builder module but are not builder-specific:
+          # min-free/max-free are this host's only automatic store GC, and
+          # @wheel's nix trusted-user status came from there too (the builder
+          # module is gone — boojum is no longer a build target, see vars.nix).
+          services.openssh.settings.KbdInteractiveAuthentication = false;
+          nix.settings = {
+            trusted-users = [ "@wheel" ];
+            min-free = 10 * 1024 * 1024;
+            max-free = 50 * 1024 * 1024;
+          };
+          systemd.services.nix-daemon.serviceConfig = {
+            MemoryAccounting = true;
+            MemoryMax = "90%";
+            OOMScoreAdjust = 500;
+          };
         }
       )
       ./disks.nix
-      ./remote-builder.nix
       ./virt.nix
       ../shared/distributed-builds.nix
     ];

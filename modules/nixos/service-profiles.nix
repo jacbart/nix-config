@@ -53,7 +53,6 @@
         ./services/zitadel.nix
         ./services/sftpgo.nix
         ./services/books.nix
-        ./services/dendrite.nix
         ./services/microbin.nix
         ./services/smartmon.nix
         ./services/leadership-matrix.nix
@@ -67,7 +66,6 @@
             "audiobookshelf"
             "calibre-web-automated"
             "calibre-web-automated-watcher"
-            "dendrite"
             "got"
             "hardcover-sync"
             "immich-server"
