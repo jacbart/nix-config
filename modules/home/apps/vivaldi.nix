@@ -87,7 +87,7 @@ let
     echo "vivaldi-apply-prefs: preferences applied"
   '';
 in
-lib.mkIf pkgs.stdenv.isLinux {
+lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
   home.packages = [ applyScript ];
 
   home.activation.vivaldiPrefs = lib.hm.dag.entryAfter [ "writeBoundary" ] ''

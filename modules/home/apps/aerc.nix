@@ -36,7 +36,7 @@ let
 
   # `:open-link` target. macOS has no xdg-utils, so use its own `open`; the
   # NixOS hosts (niri) use vivaldi as their browser (see desktop/niri.nix).
-  browser = if pkgs.stdenv.isDarwin then "open" else "vivaldi";
+  browser = if pkgs.stdenv.hostPlatform.isDarwin then "open" else "vivaldi";
 
   # The colorize filter already pipes ANSI-colored email into the pager, so bat
   # must *not* add its own syntax highlighting (`--color=never`), and the

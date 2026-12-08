@@ -26,7 +26,7 @@
   # patching the generated files — survives re-running `install` / `update`.
   home.file.".local/bin/codebase-memory-mcp".source = lib.getExe pkgs.codebase-memory-mcp;
 
-  launchd.agents.cbm-lens = lib.mkIf pkgs.stdenv.isDarwin {
+  launchd.agents.cbm-lens = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
     enable = true;
     config = {
       ProgramArguments = [
@@ -41,7 +41,7 @@
   # WantedBy default.target, not graphical-session.target: this is a
   # session-independent dev daemon, and cork is headless. ExecStop is explicit
   # because systemd has no handle on the detached process to kill.
-  systemd.user.services.cbm-lens = lib.mkIf pkgs.stdenv.isLinux {
+  systemd.user.services.cbm-lens = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     Unit.Description = "codebase-memory-mcp coordination daemon (CBM Lens)";
     Service = {
       Type = "oneshot";

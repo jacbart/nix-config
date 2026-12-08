@@ -11,7 +11,7 @@ let
   rest = inputs.rest.packages.${system}.default;
   jaws = inputs.jaws.packages.${system}.default;
   deploy-rs = inputs.deploy-rs.packages.${system}.default;
-  inherit (pkgs.stdenv) isLinux isDarwin;
+  inherit (pkgs.stdenv.hostPlatform) isLinux isDarwin;
 
   sesh = pkgs.unstable.sesh;
   seshZshCompletion = pkgs.runCommand "sesh-zsh-completion" { } ''
@@ -48,8 +48,7 @@ in
         ff # not so percise search
         deploy-rs # multi-host nixos/darwin deploy tool
       ]
-      ++ lib.optional isLinux unstable.tlrc
-      ++ lib.optional (system != "aarch64-linux") fex-cli;
+      ++ lib.optional isLinux unstable.tlrc;
   };
 
   programs.zsh = {
@@ -184,10 +183,6 @@ in
       bindkey -M vicmd '\es' sesh-sessions
       bindkey -M viins '\es' sesh-sessions
       bindkey -M hxins '\es' sesh-sessions
-    ''
-    + lib.optionalString (system != "aarch64-linux") ''
-      source "${pkgs.fex-cli}/lib/fex.zsh"
-      bindkey -M hxins '^F' fex-widget
     '';
   };
 }

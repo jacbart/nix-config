@@ -7,7 +7,7 @@
   ...
 }:
 let
-  inherit (pkgs.stdenv) isLinux;
+  inherit (pkgs.stdenv.hostPlatform) isLinux;
   keyPath = "~/.ssh/id_ratatoskr";
   # HostName resolves via the fleet's public DNS records (tailscale-derived,
   # see vars.dns) — deterministic everywhere, no MagicDNS dependency.

@@ -11,7 +11,7 @@
       ]
     ))
     pkgs.libretro-core-info
-    # NOTE: no libretro-database in nixpkgs 26.05 — use RetroArch's Online
+    # NOTE: no libretro-database in nixpkgs (still absent in 26.11) — use RetroArch's Online
     # Updater once on-device (Update Databases / Update Cheats); files land
     # in the default ~/.config/retroarch/database paths.
   ];

@@ -12,9 +12,9 @@ in
   programs.lan-mouse = {
     enable = true;
     package = lanMouse;
-    systemd = !pkgs.stdenv.isDarwin;
+    systemd = !pkgs.stdenv.hostPlatform.isDarwin;
     settings =
-      if pkgs.stdenv.isDarwin then
+      if pkgs.stdenv.hostPlatform.isDarwin then
         {
           capture-backend = "macos";
           release_bind = [

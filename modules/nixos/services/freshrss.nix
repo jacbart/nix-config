@@ -27,7 +27,7 @@ let
   };
 in
 {
-  # nixos-25.11 FreshRSS module has no services.freshrss.api; enable Reader API under FreshRSS → Authentication after install if needed.
+  # Since 26.11: set `api.enable = true;` to expose the Google Reader / Fever API for mobile clients (users still set per-user API passwords in their profile).
 
   services.freshrss = {
     enable = true;

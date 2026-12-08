@@ -75,9 +75,9 @@ in
     programs.lan-mouse = lib.mkIf (!handheld) {
       enable = true;
       package = inputs.lan-mouse.packages.${pkgs.stdenv.hostPlatform.system}.default;
-      systemd = !pkgs.stdenv.isDarwin;
+      systemd = !pkgs.stdenv.hostPlatform.isDarwin;
       settings =
-        if pkgs.stdenv.isDarwin then
+        if pkgs.stdenv.hostPlatform.isDarwin then
           {
             capture-backend = "macos";
             release_bind = [

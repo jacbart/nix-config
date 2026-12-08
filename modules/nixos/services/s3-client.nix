@@ -5,43 +5,25 @@
   ...
 }:
 let
-  inherit (pkgs.stdenv) isDarwin;
+  inherit (pkgs.stdenv.hostPlatform) isDarwin;
   homeDir = if isDarwin then "/Users/${username}" else "/home/${username}";
 in
 {
-  systemd.tmpfiles.rules = [
-    "d ${homeDir}/.mc 0755 ${username}"
-    "d ${homeDir}/.mc/share 0755 ${username}"
-  ];
-
+  # awscli2 replaces minio-client (mc), which upstream abandoned and nixpkgs
+  # 26.11 marks insecure. `mc <cmd> s3/...` → `aws --profile s3 s3 <cmd> s3://...`.
   sops.secrets."minio/root/access-key" = { };
   sops.secrets."minio/root/secret-key" = { };
   sops.secrets."minio/nixbuilder/access-key" = { };
   sops.secrets."minio/nixbuilder/secret-key" = { };
   sops.secrets."minio/nixbuilder/region" = { };
 
-  sops.templates."dot-mc-config.json" = {
+  sops.templates."aws-credentials" = {
     owner = username;
     content = ''
-      {
-        "version": "10",
-        "aliases": {
-          "s3": {
-            "url": "https://s3.meep.sh",
-            "accessKey": "${config.sops.placeholder."minio/root/access-key"}",
-            "secretKey": "${config.sops.placeholder."minio/root/secret-key"}",
-            "api": "s3v4",
-            "path": "auto"
-          }
-        }
-      }
-    '';
-    path = "${homeDir}/.mc/config.json";
-  };
+      [s3]
+      aws_access_key_id=${config.sops.placeholder."minio/root/access-key"}
+      aws_secret_access_key=${config.sops.placeholder."minio/root/secret-key"}
 
-  sops.templates."mc-boto-creds" = {
-    owner = username;
-    content = ''
       [nixbuilder]
       aws_access_key_id=${config.sops.placeholder."minio/nixbuilder/access-key"}
       aws_secret_access_key=${config.sops.placeholder."minio/nixbuilder/secret-key"}
@@ -49,14 +31,18 @@ in
     path = "${homeDir}/.aws/credentials";
   };
 
-  sops.templates."mc-boto-conf" = {
+  sops.templates."aws-config" = {
     owner = username;
     content = ''
+      [profile s3]
+      endpoint_url=https://s3.meep.sh
+      region=${config.sops.placeholder."minio/nixbuilder/region"}
+
       [profile nixbuilder]
       region=${config.sops.placeholder."minio/nixbuilder/region"}
     '';
     path = "${homeDir}/.aws/config";
   };
 
-  environment.systemPackages = [ pkgs.minio-client ];
+  environment.systemPackages = [ pkgs.awscli2 ];
 }

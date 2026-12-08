@@ -1,7 +1,7 @@
 {
   description = "jacbart's NixOS and Home Manager Configuration";
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
     flake-parts.url = "github:hercules-ci/flake-parts";
@@ -15,7 +15,7 @@
     disko.url = "github:nix-community/disko";
     disko.inputs.nixpkgs.follows = "nixpkgs";
 
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     jaws.url = "github:jacbart/jaws";
@@ -30,13 +30,13 @@
 
     noctalia.url = "github:noctalia-dev/noctalia-shell";
     # Tracks nixpkgs-unstable deliberately: noctalia moves fast and needs
-    # package versions newer than the stable nixos-26.05 channel ships.
+    # package versions newer than the stable nixos-26.11 channel ships.
     noctalia.inputs.nixpkgs.follows = "nixpkgs-unstable";
 
     attic.url = "github:zhaofengli/attic";
     attic.inputs.nixpkgs.follows = "nixpkgs";
 
-    nix-darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
+    nix-darwin.url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
 
     nixos-uconsole.url = "github:jacbart/nixos-uconsole";

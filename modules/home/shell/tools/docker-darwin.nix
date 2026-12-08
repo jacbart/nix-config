@@ -1,7 +1,7 @@
 # Docker CLI config + plugin symlinks (binaries on nix-darwin system profile)
 
 { pkgs, lib, ... }:
-lib.mkIf pkgs.stdenv.isDarwin {
+lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
   # programs.docker-cli puts config.json in the store and symlinks it; Colima/Docker then
   # try rename(2) onto config.json and fail: "cross-device link". Keep a real file under $HOME.
   home.activation.dockerCliConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''

@@ -5,8 +5,8 @@
 # disappears. Restrict avahi to the real wired NIC.
 { ... }:
 {
-  services.avahi = {
-    denyInterfaces = [
+  services.avahi.settings.server = {
+    deny-interfaces = [
       "lo"
       "docker0"
       "tailscale0"
@@ -15,6 +15,6 @@
     # Sunshine only listens on IPv4, but cork has a global IPv6 address that
     # avahi otherwise advertises — Moonlight resolves cork.local to that IPv6
     # address and gets connection refused. Advertise IPv4 only.
-    ipv6 = false;
+    use-ipv6 = false;
   };
 }

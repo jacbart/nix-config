@@ -4,7 +4,7 @@
   ...
 }:
 let
-  inherit (pkgs.stdenv) isDarwin;
+  inherit (pkgs.stdenv.hostPlatform) isDarwin;
 
   # foot's terminfo entry, dumped from nixpkgs' ncurses db (which ships foot).
   # It must be compiled on the Mac with the *system* tic: Apple's ancient

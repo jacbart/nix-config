@@ -19,10 +19,6 @@ in
   codebase-memory-mcp = pkgs.callPackage ./codebase-memory-mcp { };
   midnight = pkgs.callPackage ./midnight { };
 }
-// lib.optionalAttrs (pkgs.stdenv.hostPlatform.system != "aarch64-linux") {
-  # fex's meta.platforms excludes aarch64-linux.
-  fex-cli = pkgs.callPackage ./fex { };
-}
 // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
   uconsole-nx = pkgs.callPackage ./nxengine { };
   calibre-web-automated = pkgs.callPackage ./calibre-web-automated { };

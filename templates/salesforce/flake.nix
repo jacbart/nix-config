@@ -2,7 +2,7 @@
   description = "Salesforce project dev environment";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     # The salesforce devShell lives in jacbart's nix-config. Taking it as an input
     # locks all of that flake's transitive inputs (incl. private git+ssh ones);
     # output eval is lazy, so only the `salesforce` shell actually builds.
