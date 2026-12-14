@@ -18,6 +18,7 @@ in
   tmux-agent-indicator = pkgs.callPackage ./tmux-agent-indicator { };
   codebase-memory-mcp = pkgs.callPackage ./codebase-memory-mcp { };
   midnight = pkgs.callPackage ./midnight { };
+  mailroom = pkgs.callPackage ./mailroom { };
 }
 // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
   uconsole-nx = pkgs.callPackage ./nxengine { };

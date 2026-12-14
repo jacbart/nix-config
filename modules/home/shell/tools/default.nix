@@ -25,6 +25,7 @@ in
     ./git.nix
     ./helix.nix
     ./tmux.nix
+    ./tmux-agents.nix
     ./zoxide.nix
   ];
 

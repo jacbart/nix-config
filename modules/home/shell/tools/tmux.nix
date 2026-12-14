@@ -82,6 +82,80 @@ let
     exec sesh window "$choice"
   '';
 
+  # tmux-agent-indicator notification-command: desktop ping when an agent needs
+  # input / finishes. Plugin passes AGENT_NAME/AGENT_STATE/AGENT_SESSION/AGENT_WINDOW;
+  # TMUX_PANE is inherited from the agent's hook process. Darwin banners are
+  # clickable (focus Ghostty + jump tmux to the pane); Linux gets notify-send.
+  tmuxAgentNotify = pkgs.writeShellApplication {
+    name = "tmux-agent-notify";
+    runtimeInputs = [
+      pkgs.tmux
+    ]
+    ++ (if pkgs.stdenv.hostPlatform.isDarwin then [ pkgs.terminal-notifier ] else [ pkgs.libnotify ]);
+    text = ''
+      pane="''${TMUX_PANE:-}"
+      agent="''${AGENT_NAME:-agent}"
+      state="''${AGENT_STATE:-}"
+      where="''${AGENT_SESSION:-?}:''${AGENT_WINDOW:-?}"
+
+      # Already looking at it (active pane of the active window of an attached session)? Stay quiet.
+      if [ -n "$pane" ]; then
+        visible=$(tmux display-message -p -t "$pane" \
+          '#{&&:#{session_attached},#{&&:#{window_active},#{pane_active}}}' 2>/dev/null || echo 0)
+        [ "$visible" = "1" ] && exit 0
+      fi
+
+      case "$state" in
+        needs-input) title="🤖 $agent needs input" ;;
+        done) title="✅ $agent done" ;;
+        *) title="$agent: $state" ;;
+      esac
+
+      ${
+        if pkgs.stdenv.hostPlatform.isDarwin then
+          ''
+            args=(-title "$title" -message "$where" -sound Glass -activate com.mitchellh.ghostty)
+            if [ -n "$pane" ]; then
+              tmuxbin=$(command -v tmux)
+              args+=(-group "tmux-agent-$pane"
+                -execute "$tmuxbin switch-client -t '$pane' \\; select-window -t '$pane' \\; select-pane -t '$pane'")
+            fi
+            terminal-notifier "''${args[@]}" >/dev/null 2>&1 || true
+          ''
+        else
+          ''
+            notify-send -a tmux "$title" "$where" || true
+          ''
+      }
+    '';
+  };
+
+  # prefix+a: jump to the pane an agent is waiting on (needs-input first, then done).
+  tmuxAgentJump = pkgs.writeShellApplication {
+    name = "tmux-agent-jump";
+    runtimeInputs = [
+      pkgs.tmux
+      pkgs.gnugrep
+      pkgs.gnused
+    ];
+    text = ''
+      env=$(tmux show-environment -g 2>/dev/null | grep -E '^TMUX_AGENT_PANE_.*_STATE=' || true)
+      target=""
+      for want in "needs-input" "done"; do
+        target=$(printf '%s\n' "$env" | grep -E "_STATE=$want\$" \
+          | sed -E 's/^TMUX_AGENT_PANE_(.*)_STATE=.*/\1/' | while read -r p; do
+            tmux display-message -p -t "$p" '#{pane_id}' >/dev/null 2>&1 && { echo "$p"; break; }
+          done)
+        [ -n "$target" ] && break
+      done
+      if [ -z "$target" ]; then
+        tmux display-message "no agent waiting"
+        exit 0
+      fi
+      tmux switch-client -t "$target" \; select-window -t "$target" \; select-pane -t "$target"
+    '';
+  };
+
   # sesh connect --root from active pane cwd (replaces default prefix+9 = select-window -t 9)
   seshRoot = pkgs.writeShellScript "tmux-sesh-root" ''
     export PATH="${lib.makeBinPath [ sesh ]}:$PATH"
@@ -145,11 +219,26 @@ in
       set -g @tmux-gruvbox '${hostGruvbox}'
       set -g @tmux-gruvbox-statusbar-alpha 'false'
       # place the agent indicator in gruvbox's rightmost (hostname) status slot
-      set -g @tmux-gruvbox-right-status-z '#h #{agent_indicator}'
+      set -g @tmux-gruvbox-right-status-z '#{agent_session_dots} #h #{agent_indicator}'
       run '${tmuxPlugins.gruvbox}/share/tmux-plugins/gruvbox/gruvbox-tpm.tmux'
       run '${tmuxPlugins.better-mouse-mode}/share/tmux-plugins/better-mouse-mode/scroll_copy_mode.tmux'
 
-      # tmux-agent-indicator: AI agent state in pane borders / window titles / status bar
+      # tmux-agent-indicator: AI agent state in pane borders / window titles / status bar.
+      # Agents report state via hooks (see tmux-agents.nix); options must precede the run line.
+      set -g @agent-indicator-icons 'claude=🤖,opencode=💻,default=🤖'
+      set -g @agent-indicator-reset-on-focus 'on'
+      set -g @agent-indicator-animation-enabled 'on'
+      set -g @agent-indicator-needs-input-border 'colour214'
+      set -g @agent-indicator-needs-input-window-title-bg 'colour214'
+      set -g @agent-indicator-needs-input-window-title-fg 'black'
+      set -g @agent-indicator-done-border 'colour142'
+      set -g @agent-indicator-done-window-title-bg 'colour142'
+      set -g @agent-indicator-done-window-title-fg 'black'
+      set -g @agent-indicator-notification-states 'needs-input,done'
+      set -g @agent-indicator-notification-command '${tmuxAgentNotify}/bin/tmux-agent-notify'
+      set -g @agent-indicator-session-dots-attention-color 'colour214'
+      unbind a
+      bind-key a run-shell '${tmuxAgentJump}/bin/tmux-agent-jump'
       run '${pkgs.tmux-agent-indicator}/share/tmux-plugins/agent-indicator/agent-indicator.tmux'
 
       # Window Splitting
