@@ -88,11 +88,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1797485297,
-        "narHash": "sha256-IMIhyof3yhKMIddglpIfhPMbEuFErdz7nFmofNIxMNc=",
+        "lastModified": 1797486507,
+        "narHash": "sha256-6tv5oJ8lpy3v0YiAuZVuY3a9ZsjzI7Tqh0Ud8M293cI=",
         "owner": "jacbart",
         "repo": "ff",
-        "rev": "55081a4c8c2d7e02d4d5b5cbd35d8ee783098589",
+        "rev": "5809a9ab7567363841b676e2f939e67eb6bbef71",
         "type": "github"
       },
       "original": {
