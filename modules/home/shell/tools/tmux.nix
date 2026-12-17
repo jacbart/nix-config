@@ -322,8 +322,11 @@ in
 
       # ff-nav: fuzzy navigate + open (hx / execute / system opener).
       # zsh binds plain C-f to the same thing outside tmux (see ff-nav.nix).
+      # The popup already owns its window, so inline mode would leave the box
+      # floating in empty space -- fill it, with the preview open from the
+      # first frame. C-f and C-p still toggle both from there.
       unbind C-f
-      bind-key C-f display-popup -y 55% -h 75% -w 75% -E -d '#{pane_current_path}' "ff-nav"
+      bind-key C-f display-popup -y 55% -h 75% -w 75% -E -d '#{pane_current_path}' "ff-nav --fullscreen --preview-auto"
 
       # Scooter popup
       bind-key S display-popup -y 55% -h 75% -d '#{pane_current_path}' -E "scooter"
