@@ -4,6 +4,7 @@
     ./bottom.nix
     ./broot.nix
     ./eza.nix
+    ./ff-nav.nix
     ./git-lite.nix
     ./helix-lite.nix
     ./tmux.nix

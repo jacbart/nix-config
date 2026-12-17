@@ -22,6 +22,7 @@ in
     ./bottom.nix
     ./broot.nix
     ./eza.nix
+    ./ff-nav.nix
     ./git.nix
     ./helix.nix
     ./tmux.nix

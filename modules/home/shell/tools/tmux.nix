@@ -320,6 +320,11 @@ in
       unbind F
       bind-key F new-window -n "broot" -c "#{pane_current_path}" "broot"
 
+      # ff-nav: fuzzy navigate + open (hx / execute / system opener).
+      # zsh binds plain C-f to the same thing outside tmux (see ff-nav.nix).
+      unbind C-f
+      bind-key C-f display-popup -y 55% -h 75% -w 75% -E -d '#{pane_current_path}' "ff-nav"
+
       # Scooter popup
       bind-key S display-popup -y 55% -h 75% -d '#{pane_current_path}' -E "scooter"
 
