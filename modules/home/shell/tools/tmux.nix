@@ -300,6 +300,11 @@ in
       unbind 9
       bind-key 9 run-shell "${seshRoot}"
 
+      # tmux 3.8 defaults popups to its own grey theme colours; use the
+      # terminal's background/foreground like a normal pane.
+      set -g popup-style default
+      set -g popup-border-style default
+
       # Journal
       unbind j
       bind-key j display-popup -y 55% -h 75% -E "hx ~/workspace/journal/"
