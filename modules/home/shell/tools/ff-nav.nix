@@ -2,6 +2,7 @@
   pkgs,
   lib,
   config,
+  desktop,
   inputs,
   ...
 }:
@@ -16,7 +17,19 @@ let
 in
 {
   # Also covers the `lite` profile, which never imports zsh.nix.
-  home.packages = [ ff ];
+  #
+  # viu and chafa both render images into ff-nav's preview pane; it picks chafa
+  # first when both are installed. viu is the cheap one — pure Rust, so past
+  # glibc and gcc-lib (on every host already) it adds a couple of MiB. chafa
+  # renders noticeably better and handles SVG/AVIF/JXL, but pulls librsvg,
+  # pango, cairo and gdk-pixbuf behind it: ~145 MiB of closure that a desktop
+  # has paid for anyway and a headless box has not. So viu everywhere, chafa
+  # where it is free, and desktops end up on the better renderer by themselves.
+  home.packages = [
+    ff
+    pkgs.viu
+  ]
+  ++ lib.optional (desktop != null) pkgs.chafa;
 
   # Plain C-f runs it inline in the current terminal (no tmux). Same /dev/tty +
   # reset-prompt shape as the sesh-sessions widget in zsh.nix. Guarded because
