@@ -239,11 +239,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797499535,
-        "narHash": "sha256-OOuIG3z2opCga47+/GvUKIxi47Xdslk0OCxGDE6A5ng=",
+        "lastModified": 1797631148,
+        "narHash": "sha256-cZPEolQTyWfSDkPBiGabnE3dWw7KsWiCX39c8V3HKvk=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "51bc9304396d3db61783985de641b2b02ab02ff0",
+        "rev": "5d530c2d34fbaeb586fa426147423f66966a2048",
         "type": "github"
       },
       "original": {
@@ -500,11 +500,11 @@
     },
     "nixpkgs_11": {
       "locked": {
-        "lastModified": 1797424062,
-        "narHash": "sha256-sgUkOj9IvZd3pjXHWrzJ1Q83XkBg/cvjHifiuKSyLLo=",
+        "lastModified": 1797538450,
+        "narHash": "sha256-L+QR2/Mrnz3s/osFfYnHwhWvRuLm4gRwi0CdcWtnN8Y=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "c11a2397baf84ceae79f44c86f57452c4320fde8",
+        "rev": "d33083e70a19ddc785e800fe616d5458c4651efb",
         "type": "github"
       },
       "original": {
@@ -681,11 +681,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797479851,
-        "narHash": "sha256-WxQqawv1izGMi0lyIfLq/+siSynPmP8s6yaB5VqXN44=",
+        "lastModified": 1797695961,
+        "narHash": "sha256-CN5Fu9KamJ8iSttNg1gcIv+YqnR3JZ1TfEe+zhufRdM=",
         "owner": "noctalia-dev",
         "repo": "noctalia-shell",
-        "rev": "eb5fdb2fbfef43e19ff10a534484e714e583844b",
+        "rev": "b680c086b5cdfe72a1c1acacabb3b846ee7593d6",
         "type": "github"
       },
       "original": {
@@ -702,11 +702,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797282177,
-        "narHash": "sha256-kfPEj6HbgsbTuvRVnwVcXzI9KwoX70iU/1GhR0rO7aE=",
+        "lastModified": 1797650447,
+        "narHash": "sha256-On3C+nlry9wVq/ZfERrJ/W+m4W1UQULDdS0ZHqkd1dQ=",
         "owner": "taybart",
         "repo": "rest",
-        "rev": "5f72b675e09dde90d852db3649ec540b3b30889e",
+        "rev": "0d727721bceb10a5d75de77459e48f6f880f1f6b",
         "type": "github"
       },
       "original": {
@@ -822,11 +822,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797478330,
-        "narHash": "sha256-3xm09CRH+HiZBdvirvy6rjlzLeAY0t4uvaljdd/gKAo=",
+        "lastModified": 1797664046,
+        "narHash": "sha256-tQZYXvBvu8EDJkTdHkfPxhG9k/vW/+Z2N7ESPVDso9A=",
         "owner": "rustfs",
         "repo": "rustfs-flake",
-        "rev": "2af6c5bfa9315372a1375cb174d94e2afc20b6ef",
+        "rev": "066c825449bda7229485befa029104717acf2a6c",
         "type": "github"
       },
       "original": {
