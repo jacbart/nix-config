@@ -3,7 +3,7 @@
 KIWIX_USER="kiwix"
 KIWIX_DIR="/var/lib/kiwix/"
 PATH_URL=$(xh --follow "https://download.kiwix.org/zim" | htmlq --attribute href a | tail -n +7 | gum choose)
-ZIM_FILE=$(xh --follow "https://download.kiwix.org/zim/${PATH_URL}" | htmlq --attribute href a | tail -n +6 | fzf)
+ZIM_FILE=$(xh --follow "https://download.kiwix.org/zim/${PATH_URL}" | htmlq --attribute href a | tail -n +6 | ff)
 
 if [[ $ZIM_FILE == '' ]]; then exit 1; fi
 gum confirm "Download - $PATH_URL$ZIM_FILE?" || exit 1

@@ -17,6 +17,6 @@
       };
     in
     {
-      packages = import ./scripts { inherit pkgs; };
+      packages = import ./scripts { inherit pkgs inputs; };
     };
 }

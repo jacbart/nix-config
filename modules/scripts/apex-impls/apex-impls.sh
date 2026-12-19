@@ -15,7 +15,7 @@ apex-impls — find Apex classes implementing an interface / extending a class.
 
 Usage:
   apex-impls TypeName          List matches as file:line: declaration.
-  apex-impls --pick TypeName   Pick a match with fzf; inside tmux, opens it in
+  apex-impls --pick TypeName   Pick a match with ff; inside tmux, opens it in
                                  the helix pane (like scooter), else prints it.
   apex-impls --help|-h         Show this help.
 
@@ -88,7 +88,7 @@ if [[ "$PICK" -eq 0 ]]; then
   exit 0
 fi
 
-sel="$(printf '%s\n' "$matches" | fzf --prompt="impl of $TYPE> " --no-multi)" || exit 130
+sel="$(printf '%s\n' "$matches" | ff --prompt "impl of $TYPE> ")" || exit 130
 loc="$(printf '%s\n' "$sel" | awk -F: '{print $1 ":" $2}')"
 if [[ -n "${TMUX_PANE:-}" ]]; then
   # Same trick as the scooter editor_open config: drive the helix instance in

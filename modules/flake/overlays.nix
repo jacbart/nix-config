@@ -9,7 +9,10 @@
         inherit inputs;
       };
     script-packages = final: _prev: {
-      scripts = import ../scripts { pkgs = final; };
+      scripts = import ../scripts {
+        pkgs = final;
+        inherit inputs;
+      };
     };
 
     # https://nixos.wiki/wiki/Overlays
