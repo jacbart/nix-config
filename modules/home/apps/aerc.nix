@@ -12,7 +12,7 @@
 #   - `bat` (not `less`) is the pager everywhere. aerc runs pager/openers via
 #     `sh -c`, so zsh aliases (`less` -> `bat`) never apply — we spell out the
 #     real commands ourselves.
-#   - `fzf` is the menu and the attachment picker.
+#   - `ff` is the menu and the attachment picker.
 #   - keybinds follow helix muscle memory (j/k, g/G, h/l tree, v/x mark,
 #     <Space> leader, `;` leader); composing edits the body in helix via `e`.
 #   - `gruvbox` styleset matches helix's gruvbox_dark_hard.
@@ -26,12 +26,12 @@ let
   # Plain command names on purpose: aerc runs pager/openers/menu-cmd/editor via
   # `sh -c`, so zsh aliases never apply and these resolve through the PATH aerc
   # inherits from the launching shell (which includes the nix profile bin where
-  # bat/fd/fzf/hx live). Interpolating store paths here also trips a Nix string-
+  # bat/fd/ff/hx live). Interpolating store paths here also trips a Nix string-
   # context bug in home-manager's writeTextFile passAsFile path.
   bat = "bat";
   bsdtar = "bsdtar";
   fd = "fd";
-  fzf = "fzf";
+  ff = "ff";
   hx = "hx";
 
   # `:open-link` target. macOS has no xdg-utils, so use its own `open`; the
@@ -59,11 +59,14 @@ in
     extraConfig = {
       general = {
         unsafe-accounts-conf = true;
-        # `:menu` (and friends) route their items through fzf.
-        default-menu-cmd = "${fzf} --multi";
+        # `:menu` (and friends) route their items through ff.
+        # In --multi-select mode Space toggles the highlighted row rather than
+        # typing a space, so a query here cannot contain one -- fine for the
+        # folder and flag names :menu lists.
+        default-menu-cmd = "${ff} --multi-select";
       };
       ui = {
-        # Fuzzy completion for commands/options, fzf-style.
+        # Fuzzy completion for commands/options, ff-style.
         fuzzy-complete = true;
         # Foldable sidebar tree, navigated with h/l (see extraBinds).
         dirlist-tree = true;
@@ -73,8 +76,8 @@ in
       viewer.pager = batPager;
       compose = {
         editor = hx;
-        # `:attach -m` (bound to `a` in compose) picks attachments with fzf.
-        file-picker-cmd = "${fd} --type f --strip-cwd-prefix | ${fzf} --multi --height 40% --reverse --border --border-label ' attach ' --prompt 'attach> ' --preview '${bat} --style=plain --color=always {}'";
+        # `:attach -m` (bound to `a` in compose) picks attachments with ff.
+        file-picker-cmd = "${fd} --type f --strip-cwd-prefix | ${ff} --multi-select --height-percentage 40 --prompt 'attach> ' --preview '${bat} --style=plain --color=always' --preview-auto";
       };
       openers = {
         "text/*" = batPager;
