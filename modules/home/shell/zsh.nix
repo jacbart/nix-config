@@ -169,11 +169,14 @@ in
       # rather than through zhm_wrap_widget, the same way ff-nav.nix binds C-f;
       # it has to land after fzf's key-bindings.zsh has claimed ^R, which is why
       # it lives here rather than in a separate mkAfter block.
-      # fc -rln lists newest first; awk drops repeats, keeping the newest. ff
-      # exits 130 when cancelled, so `|| return 0` leaves BUFFER untouched.
+      # fc -rln lists newest first; awk drops repeats, keeping the newest.
+      # The box is drawn over the prompt row, so reset-prompt has to run on
+      # every path out or the prompt stays erased. That rules out returning
+      # early on ff's exit 130 -- a cancel leaves `selected` empty anyway, which
+      # is the same "leave BUFFER alone" the exit code would have signalled.
       function ff-history-widget() {
         local selected
-        selected=$(fc -rln 1 | awk '!seen[$0]++' | ${ff}/bin/ff --height-percentage 40 --prompt 'history> ') || return 0
+        selected=$(fc -rln 1 | awk '!seen[$0]++' | ${ff}/bin/ff --height-percentage 40 --prompt 'history> ')
         [[ -n $selected ]] && BUFFER=$selected && CURSOR=''${#BUFFER}
         zle reset-prompt
       }
