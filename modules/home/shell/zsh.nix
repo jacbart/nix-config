@@ -45,7 +45,8 @@ in
         unstable.nh # nix helper cli
         rest # rest easy
         stu # TUI explorer application for Amazon S3
-        ff # not so percise search
+        # ff itself is installed by tools/ff-nav.nix, which the lite profile pulls
+        # in without zsh.nix -- one derivation, both binaries, installed once.
         deploy-rs # multi-host nixos/darwin deploy tool
       ]
       ++ lib.optional isLinux unstable.tlrc;
@@ -160,11 +161,27 @@ in
       ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#ff5f00"
       zhm-add-update-region-highlight-hook
       zhm_wrap_widget fzf-completion zhm_fzf_completion
-      zhm_wrap_widget fzf-history-widget zhm_fzf_history_widget 
       bindkey '^I' zhm_fzf_completion
-      bindkey '^R' zhm_fzf_history_widget
       bindkey '^E' autosuggest-accept
       bindkey '^ ' forward-word
+
+      # History search (C-r) on ff instead of fzf's own widget. Bound directly
+      # rather than through zhm_wrap_widget, the same way ff-nav.nix binds C-f;
+      # it has to land after fzf's key-bindings.zsh has claimed ^R, which is why
+      # it lives here rather than in a separate mkAfter block.
+      # fc -rln lists newest first; awk drops repeats, keeping the newest. ff
+      # exits 130 when cancelled, so `|| return 0` leaves BUFFER untouched.
+      function ff-history-widget() {
+        local selected
+        selected=$(fc -rln 1 | awk '!seen[$0]++' | ${ff}/bin/ff --height-percentage 40 --prompt 'history> ') || return 0
+        [[ -n $selected ]] && BUFFER=$selected && CURSOR=''${#BUFFER}
+        zle reset-prompt
+      }
+      zle -N ff-history-widget
+      bindkey -M emacs '^R' ff-history-widget
+      bindkey -M viins '^R' ff-history-widget
+      bindkey -M vicmd '^R' ff-history-widget
+      bindkey -M hxins '^R' ff-history-widget
 
       # sesh (https://github.com/joshmedeski/sesh): pick tmux session outside tmux (Alt+s)
       function sesh-sessions() {
@@ -172,7 +189,7 @@ in
           exec </dev/tty
           exec <&1
           local session
-          session=$(${lib.getExe sesh} list -t -c | ${lib.getExe pkgs.fzf} --height 40% --reverse --border-label ' sesh ' --border --prompt '⚡  ')
+          session=$(${lib.getExe sesh} list -t -c | ${ff}/bin/ff --height-percentage 40 --prompt 'sesh> ')
           zle reset-prompt > /dev/null 2>&1 || true
           [[ -z "$session" ]] && return
           ${lib.getExe sesh} connect "$session"
