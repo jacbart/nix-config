@@ -2,6 +2,7 @@
   pkgs,
   lib,
   hostname,
+  inputs,
   ...
 }:
 let
@@ -45,6 +46,8 @@ let
   tmuxPlugins = pkgs.tmuxPlugins;
 
   sesh = pkgs.unstable.sesh;
+  # Same derivation as ff-nav.nix: one package, two binaries.
+  ff = inputs.ff.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
   # PATH for fzf-tmux reload hooks + tmux kill-session (see https://github.com/joshmedeski/sesh)
   seshFzf = pkgs.writeShellScript "tmux-sesh-fzf" ''
@@ -57,28 +60,31 @@ let
       ]
     }:$PATH"
     sesh connect "$(sesh list --icons | fzf-tmux -p 80%,70% \
-      --no-sort --ansi --border-label ' sesh ' --prompt '⚡  ' \
+      --no-sort --ansi --border-label ' sesh ' --prompt 'all> ' \
       --header '  ^a all ^t tmux ^g configs ^x zoxide ^d tmux kill ^f find' \
       --bind 'tab:down,btab:up' \
-      --bind 'ctrl-a:change-prompt(⚡  )+reload(sesh list --icons)' \
-      --bind 'ctrl-t:change-prompt(🪟  )+reload(sesh list -t --icons)' \
-      --bind 'ctrl-g:change-prompt(⚙️  )+reload(sesh list -c --icons)' \
-      --bind 'ctrl-x:change-prompt(📁  )+reload(sesh list -z --icons)' \
-      --bind 'ctrl-f:change-prompt(🔎  )+reload(fd -H -d 2 -t d -E .Trash . ~)' \
-      --bind 'ctrl-d:execute(tmux kill-session -t {2..})+change-prompt(⚡  )+reload(sesh list --icons)' \
+      --bind 'ctrl-a:change-prompt(all> )+reload(sesh list --icons)' \
+      --bind 'ctrl-t:change-prompt(tmux> )+reload(sesh list -t --icons)' \
+      --bind 'ctrl-g:change-prompt(config> )+reload(sesh list -c --icons)' \
+      --bind 'ctrl-x:change-prompt(zoxide> )+reload(sesh list -z --icons)' \
+      --bind 'ctrl-f:change-prompt(find> )+reload(fd -H -d 2 -t d -E .Trash . ~)' \
+      --bind 'ctrl-d:execute(tmux kill-session -t {2..})+change-prompt(all> )+reload(sesh list --icons)' \
       --preview-window 'right:55%' \
       --preview 'sesh preview {}')"
   '';
 
-  # sesh window picker (https://github.com/joshmedeski/sesh — tmux + fzf)
-  seshWindowFzf = pkgs.writeShellScript "tmux-sesh-window-fzf" ''
+  # sesh window picker (https://github.com/joshmedeski/sesh — tmux + ff).
+  # fzf-tmux made its own popup; ff has no --tmux, so the geometry moved to the
+  # display-popup binding below. --fullscreen because the popup already owns its
+  # window, so an inline box would float in empty space (same as prefix+C-f).
+  seshWindowFf = pkgs.writeShellScript "tmux-sesh-window-ff" ''
     export PATH="${
       lib.makeBinPath [
         sesh
-        pkgs.fzf
+        ff
       ]
     }:$PATH"
-    choice=$(sesh window | fzf-tmux -p 60%,50% --prompt '🪟  ') || exit 0
+    choice=$(sesh window | ff --fullscreen --prompt 'window> ') || exit 0
     exec sesh window "$choice"
   '';
 
@@ -296,7 +302,7 @@ in
       bind-key K display-popup -h 90% -w 50% -E "${sesh}/bin/sesh picker -i"
       bind-key s run-shell "${seshFzf}"
       bind-key L run-shell "${sesh}/bin/sesh last"
-      bind-key W run-shell "${seshWindowFzf}"
+      bind-key W display-popup -w 60% -h 50% -E "${seshWindowFf}"
       unbind 9
       bind-key 9 run-shell "${seshRoot}"
 
@@ -341,7 +347,7 @@ in
       bind-key m display-popup -y 55% -h 55% -w 75% -E "aerc"
 
       is_hx="ps -o state= -o comm= -t '#{pane_tty}' \
-        | grep -iqE '^[^TXZ ]+ +(\\S+\\/)?g?(view|l?n?hx?x?|fzf)(diff)?$'"
+        | grep -iqE '^[^TXZ ]+ +(\\S+\\/)?g?(view|l?n?hx?x?|fzf|ff)(diff)?$'"
       bind-key -n 'C-h' if-shell "$is_hx" 'send-keys C-h'  'select-pane -L'
       bind-key -n 'C-j' if-shell "$is_hx" 'send-keys C-j'  'select-pane -D'
       bind-key -n 'C-k' if-shell "$is_hx" 'send-keys C-k'  'select-pane -U'
