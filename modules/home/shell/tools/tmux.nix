@@ -331,13 +331,20 @@ in
       unbind F
       bind-key F new-window -n "broot" -c "#{pane_current_path}" "broot"
 
-      # ff-nav: fuzzy navigate + open (hx / execute / system opener).
-      # zsh binds plain C-f to the same thing outside tmux (see ff-nav.nix).
-      # The popup already owns its window, so inline mode would leave the box
-      # floating in empty space -- fill it, with the preview open from the
-      # first frame. C-f and C-p still toggle both from there.
-      unbind C-f
-      bind-key C-f display-popup -y 55% -h 75% -w 75% -E -d '#{pane_current_path}' "ff-nav --fullscreen --preview-auto"
+      # ff-nav: fuzzy navigate + open ($EDITOR / execute / system opener). The
+      # binding ships with ff now (shell/ff.tmux, installed to $out/share/ff),
+      # so run it rather than keep a second copy here to drift. It forwards
+      # prefix+C-f as a bare C-f so zsh's own widget (ff-nav.nix) handles it --
+      # that shell is what "cd here" has to reach, and a popup has none, so it
+      # would end up typing `cd <dir>` into the pane instead. The cost is that a
+      # forwarded C-f reaches whatever is running when the pane is not at a
+      # shell prompt. The file also carries commented popup and pane-navigation
+      # alternatives; this config wants neither.
+      #
+      # source-file, not run: the plugin `run` lines above execute *shell
+      # scripts* that call back into tmux, while this is a tmux config file.
+      # `run` on it silently binds nothing.
+      source-file '${ff}/share/ff/ff.tmux'
 
       # Scooter popup
       bind-key S display-popup -y 55% -h 75% -d '#{pane_current_path}' -E "scooter"

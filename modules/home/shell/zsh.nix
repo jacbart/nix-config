@@ -165,25 +165,17 @@ in
       bindkey '^E' autosuggest-accept
       bindkey '^ ' forward-word
 
-      # History search (C-r) on ff instead of fzf's own widget. Bound directly
-      # rather than through zhm_wrap_widget, the same way ff-nav.nix binds C-f;
-      # it has to land after fzf's key-bindings.zsh has claimed ^R, which is why
-      # it lives here rather than in a separate mkAfter block.
-      # fc -rln lists newest first; awk drops repeats, keeping the newest.
-      # The box is drawn over the prompt row, so reset-prompt has to run on
-      # every path out or the prompt stays erased. That rules out returning
-      # early on ff's exit 130 -- a cancel leaves `selected` empty anyway, which
-      # is the same "leave BUFFER alone" the exit code would have signalled.
-      function ff-history-widget() {
-        local selected
-        selected=$(fc -rln 1 | awk '!seen[$0]++' | ${ff}/bin/ff --height-percentage 40 --prompt 'history> ')
-        [[ -n $selected ]] && BUFFER=$selected && CURSOR=''${#BUFFER}
-        zle reset-prompt
-      }
-      zle -N ff-history-widget
-      bindkey -M emacs '^R' ff-history-widget
-      bindkey -M viins '^R' ff-history-widget
-      bindkey -M vicmd '^R' ff-history-widget
+      # History search (C-r) on ff instead of fzf's own widget. The widget ships
+      # with ff now (shell/ff-history.zsh, installed to $out/share/ff), so
+      # source it rather than keep a second copy here to drift.
+      #
+      # Bound directly rather than through zhm_wrap_widget, the same way
+      # ff-nav.nix binds C-f; it has to land after fzf's key-bindings.zsh has
+      # claimed ^R, which is why this lives here rather than in a separate
+      # mkAfter block. The shipped file binds emacs/viins/vicmd and calls `ff`
+      # off PATH; hxins is local to this config (zsh-helix-mode, from the zplug
+      # list above).
+      source ${ff}/share/ff/ff-history.zsh
       bindkey -M hxins '^R' ff-history-widget
 
       # sesh (https://github.com/joshmedeski/sesh): pick tmux session outside tmux (Alt+s)

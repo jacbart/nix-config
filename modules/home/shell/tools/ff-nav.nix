@@ -9,7 +9,8 @@
 # ff-nav — fuzzy file navigator, shipped as a second binary by the ff flake
 # (github:jacbart/ff) and built on its library, so navigating a directory swaps
 # the item list in process instead of re-exec'ing a shell loop.
-# tmux: prefix+C-f (display-popup, see tmux.nix). zsh: plain C-f (widget below).
+# Bound to plain C-f in zsh (widget below), inline in whatever pane or terminal
+# you are in; tmux.nix forwards prefix+C-f to the same key.
 let
   system = pkgs.stdenv.hostPlatform.system;
   # Same derivation as zsh.nix's `ff`: one package, two binaries.
@@ -31,28 +32,23 @@ in
   ]
   ++ lib.optional (desktop != null) pkgs.chafa;
 
-  # Plain C-f runs it inline in the current terminal (no tmux). Same /dev/tty +
-  # reset-prompt shape as the sesh-sessions widget in zsh.nix. Guarded because
-  # the `lite` shell profile pulls this module in without zsh.
+  # The widget ships with ff now (shell/ff-nav.zsh in the repo, installed to
+  # $out/share/ff), so source it rather than keep a second copy here to drift.
+  # It runs ff-nav inline in the current pane, never in a popup, with the same
+  # /dev/tty + reset-prompt shape as the sesh-sessions widget in zsh.nix --
+  # which is what keeps "cd here" silent: ff-nav writes the path to
+  # $FF_NAV_CD_FILE for this shell to act on, where a popup has no shell to
+  # report back to and falls back to typing `cd <dir>` into the pane.
+  #
+  # The shipped file calls `ff-nav` and `mktemp` off PATH rather than by store
+  # path, which is fine here: `ff` is in home.packages above and coreutils is on
+  # every host. It binds emacs/viins/vicmd; hxins is local to this config
+  # (zsh-helix-mode, from zsh.nix's zplug list) so it stays below.
+  #
+  # Guarded because the `lite` shell profile pulls this module in without zsh.
   programs.zsh.initContent = lib.mkIf config.programs.zsh.enable (
     lib.mkAfter ''
-      # ff-nav (C-f): fuzzy navigate + open; the "." entry cds this shell.
-      function ff-nav-widget() {
-        local cdfile dir
-        cdfile=$(${lib.getExe' pkgs.coreutils-full "mktemp"})
-        {
-          exec </dev/tty
-          FF_NAV_CD_FILE=$cdfile ${ff}/bin/ff-nav
-        }
-        dir=$(<"$cdfile")
-        command rm -f "$cdfile"
-        [[ -n $dir && -d $dir ]] && builtin cd -- "$dir"
-        zle reset-prompt
-      }
-      zle -N ff-nav-widget
-      bindkey -M emacs '^F' ff-nav-widget
-      bindkey -M viins '^F' ff-nav-widget
-      bindkey -M vicmd '^F' ff-nav-widget
+      source ${ff}/share/ff/ff-nav.zsh
       bindkey -M hxins '^F' ff-nav-widget
     ''
   );
