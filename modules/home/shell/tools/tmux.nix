@@ -259,6 +259,11 @@ in
       set-option -sa terminal-overrides ",xterm*:Tc,ghostty:Tc"
       set-option -g allow-passthrough on
       set-option -g mouse on
+      # Let apps (aerc :copy-link, hx, ssh'd tools) set the system clipboard
+      # via OSC 52; the default `external` silently drops it.
+      set-option -g set-clipboard on
+      # Forward OSC 8 hyperlinks to Ghostty so links in aerc/less are clickable.
+      set-option -sa terminal-features ",xterm*:hyperlinks"
 
       # Kitty keyboard protocol (Ghostty <-> tmux <-> crossterm/ratatui apps):
       # without this tmux mangles the capability handshake and apps mis-decode

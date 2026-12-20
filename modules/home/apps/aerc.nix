@@ -70,7 +70,10 @@ in
         fuzzy-complete = true;
         # Foldable sidebar tree, navigated with h/l (see extraBinds).
         dirlist-tree = true;
-        mouse-enabled = true;
+        # Off on purpose: with mouse reporting on, aerc swallows every drag, so
+        # the terminal/tmux can't select text and links can't be cmd/ctrl-
+        # clicked. Off hands the mouse back for native copy + OSC 8 link clicks.
+        mouse-enabled = false;
         styleset-name = "gruvbox";
       };
       viewer.pager = batPager;
@@ -89,10 +92,16 @@ in
       };
       # A user aerc.conf fully replaces aerc's built-in defaults, so the
       # [filters] section must be reproduced here too — otherwise opening a
-      # part reports "no filter configured". aerc 0.21's built-in defaults
-      # include `text/html=! html` (its bundled w3m-based `html` filter, which
-      # nixpkgs wraps with w3m + dante on PATH), so HTML-only messages are
-      # viewable. Keep it here or the same message is unviewable.
+      # part reports "no filter configured".
+      # HTML uses aerc's bundled w3m-based `html` filter (nixpkgs wraps it with
+      # w3m + dante on PATH) in *dump* mode, not `! html`: the `!` form runs
+      # w3m interactively, which renders badly inside aerc, hides the URLs and
+      # bypasses the pager (no copy, no OSC 8 links, no :menu -l). Dump mode
+      # with `display_link_number` prints `[N]` markers in the text and a
+      # numbered References list of full URLs at the bottom, then colorize
+      # makes those URLs clickable (OSC 8).
+      # Plain text goes through the bundled `wrap` first: it reflows
+      # format=flowed mail and hard-wraps long lines without breaking quotes.
       # Written as a literal string (not an attrset): home-manager renders
       # attrset sections with generators.toKeyValue, which sorts keys
       # alphabetically — `text/*` would sort before `text/html`, hijacking
@@ -100,8 +109,8 @@ in
       # fnmatch and uses the first hit, so order below is significant.
       filters = ''
         # text — most specific first; `text/*` is the last-resort catch-all.
-        text/plain=colorize
-        text/html=! html
+        text/plain=wrap -w 100 | colorize
+        text/html=html -o display_link_number=1 | colorize
         text/calendar=calendar
         # Catch-all for other text subtypes (diff, markdown, vcard, log, ...)
         # that would otherwise report "no filter configured".
@@ -263,8 +272,14 @@ in
         A = ":archive flat<Enter>";
         u = ":read -t<Enter>";
 
-        "<C-y>" = ":copy-link <space>";
-        "<C-l>" = ":open-link <space>";
+        # Link pickers: `:menu -l` feeds every link in the message to ff; the
+        # pick is opened in the browser or copied via OSC 52 (tmux needs
+        # `set-clipboard on`, see shell/tools/tmux.nix). Single-select ff on
+        # purpose: extra :open-link args are passed to the opener, not opened.
+        "<C-l>" = ":menu -lc ff :open-link<Enter>";
+        "<C-y>" = ":menu -lc ff :copy-link<Enter>";
+        "<Space>l" = ":menu -lc ff :open-link<Enter>";
+        "<Space>y" = ":menu -lc ff :copy-link<Enter>";
 
         f = ":forward<Enter>";
         rr = ":reply -a<Enter>";
