@@ -339,7 +339,9 @@ in
       # would end up typing `cd <dir>` into the pane instead. The cost is that a
       # forwarded C-f reaches whatever is running when the pane is not at a
       # shell prompt. The file also carries commented popup and pane-navigation
-      # alternatives; this config wants neither.
+      # alternatives; this config wants neither. It also binds prefix+C-n to a
+      # browse-only notes popup (ff-nav on $NOTES_DIR, set in ff-nav.nix);
+      # creating a note from typed text is the zsh widget's C-n.
       #
       # source-file, not run: the plugin `run` lines above execute *shell
       # scripts* that call back into tmux, while this is a tmux config file.
