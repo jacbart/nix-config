@@ -10,7 +10,6 @@ let
 in
 {
   add-zim = pkgs.callPackage ./add-zim { inherit ff; };
-  br = pkgs.callPackage ./br { };
   unicroninit = pkgs.callPackage ./unicroninit { };
   brightness = pkgs.callPackage ./brightness { };
   gitclean = pkgs.callPackage ./gitclean { };

@@ -328,13 +328,14 @@ in
       unbind g
       bind-key g display-popup -y 55% -h 75% -d '#{pane_current_path}' -E "gitu"
 
-      # Broot popup
+      # ff-nav on the old broot keys: f in this pane, F in a new one. Both go
+      # through the zsh widget rather than running ff-nav directly, for the
+      # reason spelled out under source-file below -- "cd here" needs a shell.
       unbind f
-      bind-key f display-popup -y 55% -h 75% -E -d '#{pane_current_path}' "broot --no-tree"
+      bind-key f send-keys C-f
 
-      # Broot new window
       unbind F
-      bind-key F new-window -n "broot" -c "#{pane_current_path}" "broot"
+      bind-key F new-window -c '#{pane_current_path}' \; send-keys C-f
 
       # ff-nav: fuzzy navigate + open ($EDITOR / execute / system opener). The
       # binding ships with ff now (shell/ff.tmux, installed to $out/share/ff),
