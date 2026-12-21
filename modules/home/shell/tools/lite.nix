@@ -2,7 +2,6 @@
 {
   imports = [
     ./bottom.nix
-    ./broot.nix
     ./eza.nix
     ./ff-nav.nix
     ./git-lite.nix

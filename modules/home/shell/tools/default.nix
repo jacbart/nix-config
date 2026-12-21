@@ -20,7 +20,6 @@ in
   imports = [
     ./docker-darwin.nix
     ./bottom.nix
-    ./broot.nix
     ./eza.nix
     ./ff-nav.nix
     ./git.nix
