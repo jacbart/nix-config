@@ -30,6 +30,14 @@
         acorn = "100.107.253.35";
       };
 
+      # Tailscale CGNAT + ULA ranges. For nginx allowlists on services that
+      # must stay off the LAN: nginx vhosts listen on every interface, so a
+      # service with no authentication of its own (cbm-lens.nix) needs one.
+      tailnetCidrs = [
+        "100.64.0.0/10"
+        "fd7a:115c:a1e0::/48"
+      ];
+
       # NixOS hosts opted in to the hardened fail2ban profile: explicit sshd /
       # recidive jails plus a daily-fed scanner blocklist
       # (Shodan/Censys C2, Spamhaus DROP/EDROP, FireHOL L1–L3) dropped at the
@@ -256,8 +264,10 @@
               values = [ "192.168.0.44" ];
             }
           ];
-          # cork-served names reachable over Tailscale
+          # cork-served names reachable over Tailscale (cork.meep.sh itself is
+          # generated from dns.fleetHosts at sync time)
           sunshine = tsRecords tailscaleIps.cork;
+          cbm = tsRecords tailscaleIps.cork;
           _dmarc = [
             {
               type = "TXT";

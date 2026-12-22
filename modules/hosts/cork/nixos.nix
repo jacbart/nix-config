@@ -23,6 +23,7 @@
       ../../nixos/apps/steam.nix
       ../../nixos/apps/gaming.nix
       ../../nixos/apps/sunshine.nix
+      ../../nixos/services/cbm-lens.nix
       ./gaming.nix
       ./avahi.nix
       ./virtual-display.nix
@@ -40,6 +41,21 @@
             "smart"
             "nvidia"
           ];
+
+          # nginx serves this host's web UIs on three names off one cert:
+          # cork.meep.sh (the dashboard), sunshine.meep.sh and cbm.meep.sh.
+          # Declared here rather than in any one app module so reachability
+          # does not depend on which of them happens to be imported — the
+          # tailscale module only opens UDP 41641.
+          networking.firewall.allowedTCPPorts = [
+            80
+            443
+          ];
+
+          # CBM Lens is a home-manager *user* service, so without lingering it
+          # — and cbm.meep.sh — only exist while meep has a session open on
+          # cork.
+          users.users.meep.linger = true;
 
           # virtualisation
           programs.virt-manager.enable = true;

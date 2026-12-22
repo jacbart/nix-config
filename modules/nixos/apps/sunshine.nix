@@ -1,12 +1,13 @@
 # Sunshine: game-streaming host (Moonlight clients, e.g. ash the uConsole).
 {
-  config,
   pkgs,
   vars,
+  hostname,
   ...
 }:
 let
   domain = "sunshine.${vars.domain}";
+  hostCert = "${hostname}.${vars.domain}";
 in
 {
   services.sunshine = {
@@ -26,19 +27,20 @@ in
   # config/pairing UI is reachable over Tailscale. nginx terminates TLS with
   # a real LE cert; the upstream is Sunshine's own self-signed HTTPS, so
   # upstream verification is disabled.
-  security.acme.certs.${domain} = {
-    domain = domain;
-    email = vars.email;
-    dnsProvider = vars.acmeDnsProvider;
-    group = "nginx";
-    environmentFile = config.sops.secrets."cloudflare_api_key".path;
-  };
+  #
+  # The name rides as a SAN on the host's own cert (security/acme-hostname.nix)
+  # rather than getting one of its own: one cert and one renewal timer per host,
+  # and no wildcard private key on a workstation. That assumes the host imports
+  # acme-hostname.nix — true for cork, the only host importing this module; a
+  # host on the *.meep.sh wildcard (maple) would use `useACMEHost = vars.domain`
+  # instead and drop the extraDomainNames line.
+  security.acme.certs.${hostCert}.extraDomainNames = [ domain ];
 
   services.nginx = {
     enable = true;
     virtualHosts.${domain} = {
-      addSSL = true;
-      useACMEHost = domain;
+      forceSSL = true;
+      useACMEHost = hostCert;
       locations."/" = {
         proxyPass = "https://127.0.0.1:47990";
         proxyWebsockets = true;
@@ -50,11 +52,4 @@ in
       };
     };
   };
-
-  # nginx listens on 80/443 for the virtual host; open them so the web UI is
-  # reachable over Tailscale (the tailscale module only opens UDP 41641).
-  networking.firewall.allowedTCPPorts = [
-    80
-    443
-  ];
 }
