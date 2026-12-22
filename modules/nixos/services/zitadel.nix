@@ -13,6 +13,11 @@ let
   package = pkgs.zitadel;
 in
 {
+  # nixpkgs flags 2.71.7 for unpatched CVEs and ships nothing newer. Accepted
+  # for now: auth.${domain} only resolves to maple's Tailscale IP. Pinned to the
+  # version so a bump forces a re-check.
+  nixpkgs.config.permittedInsecurePackages = [ "zitadel-2.71.7" ];
+
   sops.secrets.zitadel-master-key = {
     owner = user;
     inherit group;

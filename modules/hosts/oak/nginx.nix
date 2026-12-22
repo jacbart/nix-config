@@ -20,6 +20,13 @@ in
       "nix-cache".servers."${maple}:443" = { };
     };
     virtualHosts = {
+      # Leadership Matrix (vhost defined in services/leadership-matrix.nix):
+      # Tailscale clients only. Loopback is deliberately not allowed, because
+      # public :80 traffic reaches nginx from 127.0.0.1 via Anubis. Use https.
+      "oak.${domain}".locations."/".extraConfig = ''
+        allow 100.64.0.0/10;
+        deny all;
+      '';
       "${domain}" = {
         addSSL = true;
         useACMEHost = domain;

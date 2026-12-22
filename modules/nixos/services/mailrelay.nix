@@ -55,8 +55,11 @@ in
     '';
   };
 
-  networking.firewall.allowedTCPPorts = [
-    25 # MX: inbound mail from the internet
-    587 # Trusted relay port for maple's outbound (mynetworks only)
-  ];
+  networking.firewall = {
+    allowedTCPPorts = [
+      25 # MX: inbound mail from the internet
+    ];
+    # Trusted relay port for maple's outbound (mynetworks only), Tailscale only
+    interfaces.${config.services.tailscale.interfaceName}.allowedTCPPorts = [ 587 ];
+  };
 }

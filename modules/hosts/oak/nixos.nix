@@ -34,7 +34,6 @@
                 80
                 443
                 25
-                587
               ];
               allowedUDPPorts = [ ];
             };
@@ -43,7 +42,10 @@
           services.openssh = {
             ports = [ 3048 ];
             settings.PasswordAuthentication = lib.mkForce false;
-            settings.PermitRootLogin = lib.mkForce "yes";
+            # Also off: PAM would otherwise still take passwords this way.
+            settings.KbdInteractiveAuthentication = lib.mkForce false;
+            # Keys only; deploys log in as root (see flake/deploy.nix).
+            settings.PermitRootLogin = lib.mkForce "prohibit-password";
           };
           time.timeZone = lib.mkForce "Europe/Berlin";
 
