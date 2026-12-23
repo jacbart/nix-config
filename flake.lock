@@ -69,11 +69,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797831594,
-        "narHash": "sha256-g3pRPnE1Tp53eoaaEpDQSryDX2CSKh25rW2f+Hz+l78=",
+        "lastModified": 1797949780,
+        "narHash": "sha256-XwF3dhY89Ztg4EbR8qpMmMKSh+DkQxdv7xvbB/QtM/w=",
         "owner": "nix-community",
         "repo": "disko",
-        "rev": "3e14a26897708a94c42a5ffdf1a5b5b20a46138f",
+        "rev": "2e99380b326b8007a24c3ab27551a9de8c652e1c",
         "type": "github"
       },
       "original": {
@@ -278,11 +278,11 @@
         "rust-overlay": "rust-overlay_3"
       },
       "locked": {
-        "lastModified": 1797907082,
-        "narHash": "sha256-HkF61Gy7gtm8mXUI50Mjq45vaKTJKRPKKMUTv1kVnAk=",
+        "lastModified": 1797989268,
+        "narHash": "sha256-fuc1zgPS0yVu0qBCjP/21jbfmySox3MpNyDKlgBdM9Q=",
         "owner": "feschber",
         "repo": "lan-mouse",
-        "rev": "d271ff63b73976a015d2c7917ef3ebf605f0d81d",
+        "rev": "cf4349ea0e645487ab30a9bb233ada143b2b91f1",
         "type": "github"
       },
       "original": {
@@ -400,11 +400,11 @@
         "nixpkgs": "nixpkgs_10"
       },
       "locked": {
-        "lastModified": 1797885235,
-        "narHash": "sha256-cTXYf3vrET1tdazd6alHm7/BD+uv3P1EQyZPnpH+RC4=",
+        "lastModified": 1797933450,
+        "narHash": "sha256-xjuiIqhOLyxfK163UxnnctDbedzKKRkDQzD9FY74Fig=",
         "owner": "NixOS",
         "repo": "nixos-hardware",
-        "rev": "a0cca0b566343d6e5c76ad8c1a1b1e768b72b5cb",
+        "rev": "aad6797258890a23f1199530403b552d09c75ac6",
         "type": "github"
       },
       "original": {
@@ -487,11 +487,11 @@
     },
     "nixpkgs_10": {
       "locked": {
-        "lastModified": 1796541329,
-        "narHash": "sha256-JrxHJS0a3/yfWFvNxtZHtzHxy4xkAbDoJtRHNwe8sEE=",
-        "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+        "lastModified": 1797333387,
+        "narHash": "sha256-Tc0WyYoS6/KxHqm+f/ooxVXN+gkCKskTbI52wMeiFdI=",
+        "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1137158.f13cc2263db2/nixexprs.tar.xz"
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143173.0e38b80e8995/nixexprs.tar.xz"
       },
       "original": {
         "type": "tarball",
@@ -702,11 +702,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797650447,
-        "narHash": "sha256-On3C+nlry9wVq/ZfERrJ/W+m4W1UQULDdS0ZHqkd1dQ=",
+        "lastModified": 1797918509,
+        "narHash": "sha256-Qy/x+Y7yGFQAjfSRiuj9a+n72erQSbRQJzfPwc8BZEw=",
         "owner": "taybart",
         "repo": "rest",
-        "rev": "0d727721bceb10a5d75de77459e48f6f880f1f6b",
+        "rev": "f0f541e9f9a1c6bd9abb4644cfcd7e2e6c46819e",
         "type": "github"
       },
       "original": {
@@ -838,10 +838,10 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1788629044,
-        "narHash": "sha256-VfCPZDLyIJzMc64mJqa10FHE0Ga8CyM+XZYdf/UoNxg=",
+        "lastModified": 1797998706,
+        "narHash": "sha256-k7ylwE7rOBdfDbDHsvHx8zWs+C6N9xR2lx4Q/f1olPY=",
         "ref": "main",
-        "rev": "f45003d6efb8573686c63ae05995d4bb9df95823",
+        "rev": "1b97af4c994f7e9ea053d386edc5493eb88d7164",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@github.com/jacbart/nix-secrets.git"
