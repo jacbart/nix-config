@@ -57,7 +57,7 @@ Per-host `shellProfile` is set in each [`modules/hosts/*/home.nix`](modules/host
 | desktop  | cosmic, hyprland, kde, niri, phosh, xfce (each module includes its desktop packages)                       |
 | hardware | fw4b0, hardwarekey, nvidia-3060ti, rockpro64, systemd-boot, uconsole                                       |
 | security | sops, ACME (base/hostname/proxy), custom CA certs                                                          |
-| users    | meep, ratatoskr, nixos, root                                                                               |
+| users    | meep, ratatoskr, nixos, root, taylor (secondary user — hosts must import `nixos/users/taylor` explicitly)   |
 
 ### Home Manager (`modules/home/`)
 
@@ -68,7 +68,7 @@ Per-host `shellProfile` is set in each [`modules/hosts/*/home.nix`](modules/host
 | dev      | [salesforce](modules/home/dev/salesforce/) — Apex/LWC/SOQL toolchain + Helix grammars/queries; opt-in per host by adding `modules/home/dev/salesforce` to the host's `modules` list. LWC: template completions in `.html` + eslint diagnostics in `.js`. `apex-impls` finds interface/class implementations (no Apex LSP supports goto-implementation) |
 | shell    | zsh, profiles (`lite` / `zsh-lite` / `dev-heavy`), starship, helix, tmux, git, eza, zoxide, bottom, ff, fzf, fd, ripgrep, opencode (subset depends on profile)                                                                                                                                                                                      |
 | services | dunst, nextcloud-client                                                                                                                                                                                                                                                                                                                                |
-| users    | meep, ratatoskr, jackbartlett, jack (with host-specific overrides)                                                                                                                                                                                                                                                                                     |
+| users    | meep, ratatoskr, jackbartlett, jack (with host-specific overrides), taylor (neovim-focused; brings his own dotfiles and skips `home/shell`)                                                                                                                                                                                                             |
 
 ### Darwin (`modules/darwin/`)
 

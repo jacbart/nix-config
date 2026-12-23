@@ -14,6 +14,9 @@
       ../../nixos/hardware/nvidia-3060ti.nix
       ../../nixos/hardware/hardwarekey.nix
       ../../nixos/security/acme-hostname.nix
+      # Secondary user: configurations.nix only auto-imports nixos/users/<username>,
+      # which is meep here, so taylor has to be listed explicitly.
+      ../../nixos/users/taylor
       config.flake.modules.nixos.profileWorkstationMedia
       ../../nixos/services/flatpak.nix
       config.flake.modules.nixos.profileOnlinePersonal

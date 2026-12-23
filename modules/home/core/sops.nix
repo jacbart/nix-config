@@ -1,11 +1,24 @@
 {
   config,
   inputs,
+  lib,
+  username,
   ...
 }:
 let
   secretsPath = builtins.toString inputs.secrets;
   homeDir = config.home.homeDirectory;
+
+  # Fleet-admin accounts: the ones whose age key can decrypt nix-secrets. Guest
+  # users (taylor) get the sops *settings* but none of these secrets — declaring
+  # them for an account with no key in ~/.config/sops/age/keys.txt fails
+  # activation outright.
+  adminUsers = [
+    "meep"
+    "ratatoskr"
+    "jackbartlett"
+    "jack"
+  ];
 in
 {
   sops = {
@@ -14,7 +27,7 @@ in
     defaultSopsFile = "${secretsPath}/secrets.yaml";
     validateSopsFiles = false;
 
-    secrets = {
+    secrets = lib.mkIf (builtins.elem username adminUsers) {
       "private_keys/ratatoskr" = {
         path = "${homeDir}/.ssh/id_ratatoskr";
       };
