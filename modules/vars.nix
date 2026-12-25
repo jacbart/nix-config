@@ -250,8 +250,6 @@
           auth = tsRecords tailscaleIps.maple;
           books = tsRecords tailscaleIps.maple;
           photos = tsRecords tailscaleIps.maple;
-          files = tsRecords tailscaleIps.maple;
-          wiki = tsRecords tailscaleIps.maple;
           got = tsRecords tailscaleIps.maple;
           s3 = tsRecords tailscaleIps.maple;
           fs = tsRecords tailscaleIps.maple;

@@ -10,7 +10,6 @@ in
 {
   environment.systemPackages = with pkgs; [
     age
-    scripts.add-zim
   ];
 
   sops.secrets.ratatoskr-password.neededForUsers = true;

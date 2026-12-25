@@ -70,10 +70,6 @@
             "input"
           ];
 
-          environment.systemPackages = with pkgs; [
-            uconsole-nx
-          ];
-
           # zram first (fast), SD swapfile only as backstop.
           zramSwap.enable = true;
           zramSwap.priority = 100; # default 5 would tie with the swapfile

@@ -23,7 +23,7 @@
       };
       # meep.sh services. Icons must be direct 200s (fetchurl follows no
       # redirects; anything behind the SSO wall yields HTML and breaks the
-      # build) — bin/files/wiki fall back to a theme icon for that reason.
+      # build) — leave iconUrl unset there to fall back to a theme icon.
       "Books" = {
         url = "https://books.meep.sh/";
         iconUrl = "https://books.meep.sh/favicon.ico";
@@ -40,18 +40,6 @@
         url = "https://photos.meep.sh/";
         iconUrl = "https://photos.meep.sh/favicon.ico";
         iconHash = "sha256-EZKR6mzPzP0VswBD8DVwc9/Nzja+5nuv0tPA3YX0R8k=";
-        profile = "default";
-      };
-      "Bin" = {
-        url = "https://bin.meep.sh/";
-        profile = "default";
-      };
-      "Files" = {
-        url = "https://files.meep.sh/";
-        profile = "default";
-      };
-      "Wiki" = {
-        url = "https://wiki.meep.sh/";
         profile = "default";
       };
     };

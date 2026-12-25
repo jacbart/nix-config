@@ -8,7 +8,6 @@ let
   inherit (pkgs) lib;
 in
 {
-  mazter = pkgs.callPackage ./mazter { };
   pgsync = pkgs.callPackage ./pgsync { };
   apex-jorje-lsp = pkgs.callPackage ./apex-jorje-lsp { };
   tree-sitter-sfapex = pkgs.callPackage ./tree-sitter-sfapex { };
@@ -21,7 +20,6 @@ in
   mailroom = pkgs.callPackage ./mailroom { };
 }
 // lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
-  uconsole-nx = pkgs.callPackage ./nxengine { };
   calibre-web-automated = pkgs.callPackage ./calibre-web-automated { };
   audiobookshelf-hardcover-sync = pkgs.callPackage ./audiobookshelf-hardcover-sync { };
 }

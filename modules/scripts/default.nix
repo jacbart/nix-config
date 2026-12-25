@@ -9,7 +9,6 @@ let
   ff = inputs.ff.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in
 {
-  add-zim = pkgs.callPackage ./add-zim { inherit ff; };
   unicroninit = pkgs.callPackage ./unicroninit { };
   brightness = pkgs.callPackage ./brightness { };
   gitclean = pkgs.callPackage ./gitclean { };

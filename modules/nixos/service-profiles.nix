@@ -48,12 +48,9 @@
         ./services/got.nix
         ./services/freshrss.nix
         ./services/rustfs.nix
-        ./services/kiwix-serve.nix
         ./services/postgresql.nix
         ./services/zitadel.nix
-        ./services/sftpgo.nix
         ./services/books.nix
-        ./services/microbin.nix
         ./services/smartmon.nix
         ./services/leadership-matrix.nix
         ./services/immich.nix
@@ -69,12 +66,9 @@
             "got"
             "hardcover-sync"
             "immich-server"
-            "kiwix-serve"
-            "microbin"
             "postgresql"
             "postgresql-backup"
             "rustfs"
-            "sftpgo"
           ]
           (_: {
             requires = [ "zfs-mount.service" ];

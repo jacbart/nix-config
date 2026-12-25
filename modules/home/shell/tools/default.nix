@@ -42,7 +42,6 @@ in
       netcat
       # nurl
       # nix-melt
-      # mazter
       procs
       # rainfrog
       ripgrep

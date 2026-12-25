@@ -12,10 +12,8 @@ let
     "books.${domain}"
     "calibre.${domain}"
     "auth.${domain}"
-    "files.${domain}"
     "fs.${domain}"
     "photos.${domain}"
-    "wiki.${domain}"
     "got.${domain}"
   ];
 in
@@ -39,11 +37,9 @@ in
         "auth.${domain}"
         "books.${domain}"
         "calibre.${domain}"
-        "files.${domain}"
         "fs.${domain}"
         "nix-cache.${domain}"
         "s3.${domain}"
-        "wiki.${domain}"
         "photos.${domain}"
         "mail.${domain}"
         "got.${domain}"
